@@ -1,5 +1,5 @@
 const sourcePhoto = (file, crop, background = '#050505') => ({
-  file: `${file}.jpg`, src: `${import.meta.env.BASE_URL}images/originals/${file}.jpg`,
+  file: `${file}.jpg`, src: `${(import.meta.env?.BASE_URL||'./')}images/originals/${file}.jpg`,
   width: 1080, height: 2400, crop, background,
 });
 
@@ -19,7 +19,7 @@ export const originalPhotos = {
 };
 
 for (const [name, photo] of Object.entries(originalPhotos)) {
-  photo.restoredSrc = `${import.meta.env.BASE_URL}images/restored-products/${name}.jpg`;
+  photo.restoredSrc = `${(import.meta.env?.BASE_URL||'./')}images/restored-products/${name}.jpg`;
 }
 
 const image = name => originalPhotos[name].src;
@@ -45,4 +45,4 @@ for (const product of products) {
       : [product.photo];
 }
 
-export const enquiryUrl = (name) => `https://wa.me/26774978644?text=${encodeURIComponent(`Hello UV Consortium, I would like to enquire about ${name}. Please advise on the available options and a quotation for my project.`)}`;
+export const enquiryUrl = id => '#/contact?product='+encodeURIComponent(id);
