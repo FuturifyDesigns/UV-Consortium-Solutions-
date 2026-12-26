@@ -38,4 +38,4 @@ let found=null;for(let page=1;page<=100;page++){const data=check(await admin.aut
 if(found){check(await admin.auth.admin.updateUserById(found.id,{app_metadata:{...found.app_metadata,cms_role:'admin'}}));console.log('Existing account granted CMS access. Its password was preserved.');}
 else{check(await admin.auth.admin.createUser({email,password,email_confirm:true,app_metadata:{cms_role:'admin'}}));console.log('Administrator account created.');}
 await fs.writeFile(path.join(root,'public/cms-config.json'),JSON.stringify({supabaseUrl:`https://${ref}.supabase.co`,supabasePublishableKey:publicKey},null,2)+'\n');
-console.log('Public connection saved to public/cms-config.json. Build and publish the website to activate /#/admin.');
+console.log('Public connection saved to public/cms-config.json. Build and publish the website to activate /admin.');

@@ -1,3 +1,4 @@
+import {sitePath} from './routing.js';
 const sourcePhoto = (file, crop, background = '#050505') => ({
   file: `${file}.jpg`, src: `${(import.meta.env?.BASE_URL||'./')}images/originals/${file}.jpg`,
   width: 1080, height: 2400, crop, background,
@@ -45,4 +46,4 @@ for (const product of products) {
       : [product.photo];
 }
 
-export const enquiryUrl = id => '#/contact?product='+encodeURIComponent(id);
+export const enquiryUrl = id => sitePath('contact?product='+encodeURIComponent(id));

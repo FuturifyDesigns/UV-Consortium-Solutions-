@@ -1,3 +1,4 @@
+import {sitePath,BASE_PATH} from '../routing.js';
 import { createClient } from '@supabase/supabase-js';
 
 let connecting;
@@ -28,5 +29,7 @@ export const isAdmin = user => user?.app_metadata?.cms_role === 'admin';
 export function safeImageUrl(value) {
   if(typeof value !== 'string' || !value.trim()) return '';
   if(/^https?:\/\//i.test(value)) { try { const url = new URL(value); return url.username || url.password ? '' : url.href; } catch { return ''; } }
-  return /^(?:\.\/)?images\/[a-zA-Z0-9_./-]+$/.test(value) && !value.includes('..') ? value : '';
+  const relative=value.replace(/^\.\//,'');
+  if(/^images\/[a-zA-Z0-9_./-]+$/.test(relative)&&!relative.includes('..'))return sitePath(relative);
+  return value.startsWith(BASE_PATH+'images/')&&/^[a-zA-Z0-9_./-]+$/.test(value)&&!value.includes('..')?value:'';
 }

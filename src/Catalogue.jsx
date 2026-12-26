@@ -3,6 +3,8 @@ import { ArrowUpRight, X, Search, Layers, ArrowRight } from 'lucide-react';
 import { enquiryUrl } from './catalogue.js';
 import './catalogue.css';
 import {useSite} from './SiteContext.jsx';
+import {sitePath} from './routing.js';
+import {safeImageUrl} from './cms/client.js';
 import OriginalProductPhoto from './OriginalProductPhoto.jsx';
 
 const categories = ['All products', 'Floor coatings', 'Stone finishes', 'Resins & primers', 'Pigments & colour'];
@@ -36,24 +38,24 @@ function ProductDialog({ product, onClose }) {
 
 export default function Catalogue() {
  const {products,categories:liveCategories,pages}=useSite(); const categories=['All products',...(liveCategories?.map(c=>c.name)||[...new Set(products.map(p=>p.category))])];const content=pages.products;
-  const [category, setCategory] = useState(location.hash.includes('exterior') ? 'Stone finishes' : 'All products');
+  const [category, setCategory] = useState(new URLSearchParams(location.search).has('exterior') ? 'Stone finishes' : 'All products');
   const [query, setQuery] = useState('');
-  const [selectedId,setSelectedId]=useState(()=>new URLSearchParams(location.hash.split('?')[1]||'').get('product'));
+  const [selectedId,setSelectedId]=useState(()=>new URLSearchParams(location.search).get('product'));
   const selected=products.find(product=>product.id===selectedId)||null;
   const setSelected=product=>setSelectedId(product?.id||null);
   useEffect(() => {
     const syncLocation = () => {
-      const id = new URLSearchParams(location.hash.split('?')[1] || '').get('product');
+      const id = new URLSearchParams(location.search).get('product');
       setSelectedId(id);
-      if (location.hash.includes('exterior')) setCategory('Stone finishes');
+      if (new URLSearchParams(location.search).has('exterior')) setCategory('Stone finishes');
     };
-    window.addEventListener('hashchange', syncLocation);
-    return () => window.removeEventListener('hashchange', syncLocation);
+    window.addEventListener('popstate', syncLocation);
+    return () => window.removeEventListener('popstate', syncLocation);
   }, []);
   const filtered = products.filter(product => (category === 'All products' || product.category === category) && `${product.name} ${product.description} ${product.options.join(' ')}`.toLowerCase().includes(query.toLowerCase().trim()));
   return <>
     <section className="page-hero catalogue-hero">
-      <img src={content.hero.image} alt="Interior surface inspiration" />
+      <img src={safeImageUrl(content.hero.image)} alt="Interior surface inspiration" />
       <div><p className="eyebrow hero-reveal">{content.hero.eyebrow}</p><h1 className="hero-reveal">{content.hero.title}<br/><em>{content.hero.emphasis}</em></h1><p className="hero-reveal">{content.hero.description}</p></div>
 
     </section>
@@ -68,7 +70,7 @@ export default function Catalogue() {
       {!filtered.length && <div className="empty-catalogue"><h3>No matching products.</h3><p>Try a different name or explore the whole collection.</p><button className="button" onClick={() => { setQuery(''); setCategory('All products'); }}>View all products <ArrowRight size={17} /></button></div>}
       <div className="product-note"><Layers size={23} /><p><strong>A quote shaped around your space.</strong> Share your location, approximate area and a few photos. We will confirm product suitability, quantities, colours and pricing for your project. </p></div>
     </section>
-    {content.cta.enabled&&<section className="cta reveal"><img src={content.cta.image} alt="A considered interior for surface inspiration" loading="lazy" /><div><p className="eyebrow">{content.cta.eyebrow}</p><h2>{content.cta.title}</h2><a className="button white" href="#/contact">{content.cta.buttonLabel} <ArrowUpRight size={18} /></a></div><span>LET'S FIND YOUR FINISH.</span></section>}
+    {content.cta.enabled&&<section className="cta reveal"><img src={safeImageUrl(content.cta.image)} alt="A considered interior for surface inspiration" loading="lazy" /><div><p className="eyebrow">{content.cta.eyebrow}</p><h2>{content.cta.title}</h2><a className="button white" href={sitePath('contact')}>{content.cta.buttonLabel} <ArrowUpRight size={18} /></a></div><span>LET'S FIND YOUR FINISH.</span></section>}
     {selected && <ProductDialog key={selected.id} product={selected} onClose={() => setSelected(null)} />}
   </>;
 }
@@ -76,10 +78,10 @@ export default function Catalogue() {
 export function FeaturedProducts() {
  const {products}=useSite();
   return <section className="section featured-products">
-    <div className="section-heading reveal"><div><p className="eyebrow blue">FROM THE PRODUCT COLLECTION</p><h2>The right materials.<br />A better starting point.</h2></div><a className="text-link" href="#/products">Explore all products <ArrowUpRight size={18} /></a></div>
+    <div className="section-heading reveal"><div><p className="eyebrow blue">FROM THE PRODUCT COLLECTION</p><h2>The right materials.<br />A better starting point.</h2></div><a className="text-link" href={sitePath('products')}>Explore all products <ArrowUpRight size={18} /></a></div>
     <div className="catalogue-grid">{products.filter(p=>p.featured).slice(0, 3).map(product => <article className="catalogue-card reveal" key={product.id}>
-      <a className="catalogue-image" href={`#/products?product=${product.id}`}><OriginalProductPhoto photo={product.photo} name={product.name} /><span className="sample-arrow"><ArrowUpRight size={18} /></span></a>
-      <div className="catalogue-card-copy"><p className="product-category">{product.category}</p><h3><a href={`#/products?product=${product.id}`}>{product.name}</a></h3><p>{product.subtitle}</p><a className="catalogue-enquire" href={enquiryUrl(product.id)}>Enquire about this product <ArrowUpRight size={15} /></a></div>
+      <a className="catalogue-image" href={sitePath(`products?product=${encodeURIComponent(product.id)}`)}><OriginalProductPhoto photo={product.photo} name={product.name} /><span className="sample-arrow"><ArrowUpRight size={18} /></span></a>
+      <div className="catalogue-card-copy"><p className="product-category">{product.category}</p><h3><a href={sitePath(`products?product=${encodeURIComponent(product.id)}`)}>{product.name}</a></h3><p>{product.subtitle}</p><a className="catalogue-enquire" href={enquiryUrl(product.id)}>Enquire about this product <ArrowUpRight size={15} /></a></div>
     </article>)}</div>
   </section>;
 }

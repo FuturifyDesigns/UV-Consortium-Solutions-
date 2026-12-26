@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Build for hosting with `npm run build`. Deploy the contents of `dist/` to GitHub Pages. Relative asset paths and hash navigation support deployment under `/UV-Consortium-Solutions-/` without a server rewrite.
+Build for hosting with `npm run build`. Deploy the contents of `dist/` to GitHub Pages. The build uses the `/UV-Consortium-Solutions-/` GitHub Pages base path and clean History API URLs. It emits HTML entry points for `/products`, `/about`, `/contact` and `/admin`, so direct visits and refreshes work. Legacy hash links automatically upgrade to the equivalent clean URL. Set `VITE_BASE_PATH=/` when building for a custom domain at its root.
 
 ## Enquiries
 
@@ -23,13 +23,13 @@ Twelve studio product images were regenerated with the individual original photo
 
 Product dialogs show the prepared studio images. Floorpoxy and pigment dialogs include variant selectors. Original catalogue files remain unchanged under `public/images/originals` as source assets. Confirm technical specifications, stock, colour availability and pricing when quoting. Architectural inspiration is not presented as completed UV Consortium projects.
 
-The home hero, introductory background, approach hero and three guiding-principle images are generated and stored locally. Other architectural images use external Unsplash URLs. Google Fonts requires internet access; system fonts are available as fallbacks. The logo is based on the supplied company artwork.
+The home hero, introductory architectural photograph, approach hero and three guiding-principle images are generated and stored locally. Other architectural images use external Unsplash URLs. Google Fonts requires internet access; system fonts are available as fallbacks. The logo is based on the supplied company artwork.
 
 Motion respects `prefers-reduced-motion`.
 
 ## Live website manager
 
-Open `/#/admin` and sign in using the administrator account. Products, categories, page drafts, publishing, file uploads, media, enquiries, settings and password changes are supported. The configured Supabase project contains the existing 9-product catalogue and 4 core pages. Only its public publishable key is included in `public/cms-config.json`. See [CMS-SETUP.md](CMS-SETUP.md) for operation and setup details. Never commit management tokens, service keys or passwords.
+Open `/admin` and sign in using the administrator account. Products, categories, page drafts, publishing, file uploads, media, enquiries, settings and password changes are supported. The configured Supabase project contains the existing 9-product catalogue and 4 core pages. Only its public publishable key is included in `public/cms-config.json`. See [CMS-SETUP.md](CMS-SETUP.md) for operation and setup details. Never commit management tokens, service keys or passwords.
 
 ## Publish to GitHub Pages
 
@@ -48,3 +48,5 @@ Sign in as FuturifyDesigns. The script verifies the active account, clones the e
 In repository Settings > Pages, set the deployment source to GitHub Actions. The included `.github/workflows/deploy.yml` builds the React site and deploys `dist` after pushes to `main`.
 
 Expected published URL after a successful deployment: https://futurifydesigns.github.io/UV-Consortium-Solutions-/
+
+The floating WhatsApp control uses the WhatsApp glyph from Simple Icons. The navigation has no WhatsApp button. The footer includes a visible Futurify Designs credit. The introduction pairs its text with a separate, full-contrast architectural image.
