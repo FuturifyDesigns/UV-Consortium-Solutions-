@@ -52,3 +52,5 @@ In repository Settings > Pages, set the deployment source to GitHub Actions. The
 Expected published URL after a successful deployment: https://futurifydesigns.github.io/UV-Consortium-Solutions-/
 
 The floating WhatsApp control uses the WhatsApp glyph from Simple Icons. The navigation has no WhatsApp button. The footer includes a visible Futurify Designs credit. The introduction pairs its text with a separate, full-contrast architectural image.
+
+Responsive layouts use shorter, content-sized heroes and tighter section spacing. Phones have a swipeable featured range, two-column product catalogue, stacked enquiry fields with 16px inputs, compact approach cards and viewport-safe product dialogs. The navigation opens below the header and closes on selection, Escape or an outside tap. Mobile CMS navigation stays in normal document flow.

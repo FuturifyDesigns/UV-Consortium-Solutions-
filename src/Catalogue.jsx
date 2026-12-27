@@ -20,10 +20,10 @@ function ProductDialog({ product, onClose }) {
     return () => { document.body.style.overflow = overflow; previous?.focus(); };
   }, []);
   return <dialog ref={dialog} className="product-dialog" onCancel={onClose} onClick={e => { if (e.target === dialog.current) onClose(); }} aria-labelledby="product-title">
+    <button autoFocus onClick={onClose} className="modal-close" aria-label="Close product details"><X size={18} /></button>
     <div className="product-dialog-layout">
       <div className="product-dialog-photo"><OriginalProductPhoto photo={product.gallery[photoIndex]} name={product.name} />{product.gallery.length > 1 && <div className="original-photo-tabs" role="group" aria-label="Product image selection">{product.gallery.map((photo, index) => <button key={photo.file||index} className={photoIndex === index ? 'selected' : ''} onClick={() => setPhotoIndex(index)} aria-label={`View product image ${index + 1}`} aria-pressed={photoIndex === index}>{index + 1}</button>)}</div>}</div>
       <div className="product-dialog-copy">
-        <button autoFocus onClick={onClose} className="modal-close" aria-label="Close product details"><X size={18} /></button>
         <p className="eyebrow blue">{product.category}</p>
         <h2 id="product-title">{product.name}</h2>
         <p>{product.description}</p>
