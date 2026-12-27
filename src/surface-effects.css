@@ -1,0 +1,30 @@
+/* The card motion uses individual transforms so GSAP's scroll transforms
+   can finish independently, without hover snapping or layout movement. */
+.site-canvas{position:relative;isolation:isolate;background-color:#faf9f6;background-image:radial-gradient(#566d4510 .65px,transparent .65px);background-size:19px 19px}
+.site-canvas :is(.intro-editorial,.collections,.featured-products,.story-editorial,.guiding-section,.product-section,.contact-grid,.faq,.custom-page-body){position:relative;isolation:isolate}
+.site-canvas :is(.intro-editorial,.collections,.featured-products,.story-editorial,.guiding-section,.product-section,.contact-grid,.faq,.custom-page-body)::before{content:'';position:absolute;right:0;top:18px;width:clamp(220px,32vw,480px);height:clamp(220px,32vw,480px);background:url('/images/art/surface-art.png') center/contain no-repeat;opacity:.36;z-index:-1;pointer-events:none}
+.site-canvas :is(.featured-products,.story-editorial,.faq)::before{right:auto;left:0;top:auto;bottom:20px;rotate:180deg;opacity:.29}
+.site-canvas :is(.collections,.product-section,.contact-grid)::after{content:'';position:absolute;left:0;bottom:32px;width:150px;height:115px;pointer-events:none;z-index:-1;background-image:radial-gradient(#123dcc30 1px,transparent 1.5px);background-size:15px 15px;mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.site-canvas .eyebrow.blue::before{content:'';flex:0 0 24px;width:24px;height:1px;background:currentColor;opacity:.8}
+.site-canvas :is(.catalogue-card,.collection-card,.guiding-card,.journey-grid>article,.steps>div,.selected-product,.product-note,.faq details,.detail-image,.intro-editorial-image,.enquiry-form),.cm-root :is(.cm-stats>button,.cm-page-grid>.cm-panel,.cm-media-grid>article,.cm-media-grid>button){--card-pop-scale:1.018;position:relative;translate:0 0;scale:1;transform-origin:center;transition:translate .3s cubic-bezier(.2,1.4,.4,1),scale .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s ease,border-color .3s ease;backface-visibility:hidden}
+.site-canvas :is(.steps>div,.faq details,.enquiry-form){--card-pop-scale:1.008}
+.site-canvas :is(.catalogue-card,.guiding-card){border-radius:4px}
+.site-canvas :is(.catalogue-card-copy,.guiding-card>h3,.guiding-card>p){position:relative;z-index:1}
+@media(hover:hover) and (pointer:fine){
+  .site-canvas :is(.catalogue-card,.collection-card,.guiding-card,.journey-grid>article,.steps>div,.selected-product,.product-note,.faq details,.detail-image,.intro-editorial-image,.enquiry-form):is(:hover,:focus-within),.cm-root :is(.cm-stats>button,.cm-page-grid>.cm-panel,.cm-media-grid>article,.cm-media-grid>button):is(:hover,:focus-within){translate:0 -7px;scale:var(--card-pop-scale);box-shadow:0 16px 36px #233d2517;z-index:2}
+  .site-canvas :is(.catalogue-card,.guiding-card):is(:hover,:focus-within){box-shadow:0 18px 40px #233d251a,0 0 0 1px #a6b39230;background:#faf9f6}
+  .site-canvas .journey-grid>article:is(:hover,:focus-within){box-shadow:0 14px 30px #11231926}
+}
+@media(hover:none) and (pointer:coarse){
+  .site-canvas :is(a.collection-card,.catalogue-card):active,.cm-root .cm-stats>button:active{scale:.99}
+}
+@media(max-width:760px){
+  .site-canvas{background-size:23px 23px}
+  .site-canvas :is(.intro-editorial,.collections,.featured-products,.story-editorial,.guiding-section,.product-section,.contact-grid,.faq,.custom-page-body)::before{width:220px;height:220px;opacity:.23;top:8px}
+  .site-canvas :is(.featured-products,.story-editorial,.faq)::before{top:auto;bottom:16px;opacity:.2}
+  .site-canvas :is(.collections,.product-section,.contact-grid)::after{width:90px;height:85px;background-size:14px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-canvas :is(.catalogue-card,.collection-card,.guiding-card,.journey-grid>article,.steps>div,.selected-product,.product-note,.faq details,.detail-image,.intro-editorial-image,.enquiry-form),.cm-root :is(.cm-stats>button,.cm-page-grid>.cm-panel,.cm-media-grid>article,.cm-media-grid>button){translate:0 0!important;scale:1!important;transition:none!important}
+  .site-canvas .collection-card:hover img,.site-canvas .catalogue-image:hover>img{transform:none!important}
+}

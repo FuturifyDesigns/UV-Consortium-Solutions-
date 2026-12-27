@@ -27,6 +27,8 @@ The home hero, introductory architectural photograph, approach hero and three gu
 
 Motion respects `prefers-reduced-motion`.
 
+Cards use a small spring-like hover lift and scale with soft shadows. Keyboard focus receives the same treatment, touch devices get press feedback, and reduced-motion preferences disable movement. The individual CSS transforms compose with existing GSAP scroll reveals. Light content sections share transparent custom architectural artwork, subtle mineral-inspired texture and blue line accents; the decorative layers do not capture clicks.
+
 ## Live website manager
 
 Open `/admin` and sign in using the administrator account. Products, categories, page drafts, publishing, file uploads, media, enquiries, settings and password changes are supported. The configured Supabase project contains the existing 9-product catalogue and 4 core pages. Only its public publishable key is included in `public/cms-config.json`. See [CMS-SETUP.md](CMS-SETUP.md) for operation and setup details. Never commit management tokens, service keys or passwords.
