@@ -48,3 +48,27 @@
 @media(max-width:750px){
   .cm-root .cm-top{padding:16px 18px;flex-wrap:wrap;gap:8px}.cm-content{padding:18px 14px 28px}.cm-stats{gap:12px;margin:18px 0}.cm-welcome{padding:22px}.cm-welcome h2{font-size:29px}.cm-root input:not([type=checkbox]),.cm-root .cm-field select,.cm-root .cm-field textarea{font-size:16px}.cm-toolbar{gap:10px}.cm-toolbar .cm-search{min-width:0;flex-basis:100%}.cm-toolbar>select{max-width:none;flex:1}.cm-root .cm-top h1{font-size:25px}.cm-sidebar nav{position:static;inset:auto;width:auto;max-width:100%;padding:0;box-shadow:none;background:transparent;z-index:auto}.cm-sidebar nav button{min-height:44px}.cm-sidebar-bottom{gap:8px 20px}.cm-sidebar-bottom a,.cm-sidebar-bottom button{min-height:40px}.cm-enquiry-details{grid-template-columns:1fr}.cm-modal{max-height:calc(100dvh - 20px)}.cm-login{min-height:100svh;padding:20px}.cm-login-card{padding:24px}
 }
+
+/* Compact phone footer: clear horizontal groups and room for the floating chat. */
+@media(max-width:600px){
+  footer{padding:22px 20px 0}
+  footer .footer-main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}
+  footer .footer-main .footer-brand{display:block!important;grid-column:auto;min-width:0}
+  footer .footer-brand .brand{gap:10px;min-height:44px}
+  footer .footer-brand .original-logo{width:46px;height:42px}
+  footer .footer-brand .brandname{font-size:12px;letter-spacing:.04em}
+  footer .footer-brand .brandname small{font-size:6px;margin-top:5px}
+  footer .footer-main .footer-brand>p{max-width:none;margin:8px 0 0;font-size:11px;line-height:1.6}
+  footer .footer-brand>p br{display:none}
+  footer .footer-main .footer-explore,footer .footer-main .footer-connect{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;min-width:0}
+  footer .footer-explore .eyebrow,footer .footer-connect .eyebrow{display:none}
+  footer .footer-main .footer-explore>a,footer .footer-main .footer-connect>a{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:4px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+  footer .footer-main .footer-location{display:inline-flex;align-items:center;min-height:40px;margin:0;font-size:11px;line-height:1.5;color:#68705f}
+  footer .footer-main .footer-connect{padding-top:2px;border-top:1px solid #d6dacd}
+  footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-end;gap:0;padding:8px 64px 18px 0}
+  footer .footer-credit{order:0;justify-self:auto;min-height:36px;gap:6px;padding:4px 0;line-height:1.4}
+  footer .footer-credit,footer .footer-credit strong{font-size:12px}
+  footer .footer-credit svg{width:15px;height:15px;flex-shrink:0}
+  footer .footer-copyright{order:1;font-size:10px;line-height:1.5;text-align:right;margin:0}
+}
+@media(max-width:359px){footer .footer-main .footer-explore{column-gap:16px}footer .footer-brand .brandname{font-size:11px}footer .footer-credit,footer .footer-credit strong{font-size:11px}}
